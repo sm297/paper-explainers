@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Making matter from light</title>
+<meta name="description" content="An interactive explainer: how we built a photon collider in a laser lab, and what it takes to see light turn into matter.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fff,#15140d);--ink:light-dark(#17160f,#f4f0dc);--soft:light-dark(#55523f,#bdb79a);--line:light-dark(#d9d5c0,#3d3a29);
+--sun:light-dark(#ffd933,#2f2800);--sunline:light-dark(#b89600,#75660f);
+--red:light-dark(#c4122f,#ff7a78);--blue:light-dark(#2140b5,#9db2ff);
+--deep:light-dark(#1b2f8c,#131f5c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(36px,5vw,72px) max(5vw,16px)}
+.in{max-width:1160px;margin:auto}
+h1,h2{line-height:1.06;letter-spacing:-.02em;margin:0 0 16px;text-wrap:balance}
+h1{font-size:clamp(33px,5vw,52px);max-width:17em}h2{font-size:clamp(27px,3.6vw,40px);max-width:20em}
+h3{font-size:19px;line-height:1.25;margin:0 0 6px}
+p{margin:0 0 14px;max-width:66ch}
+a{color:inherit;text-underline-offset:3px}
+.sun{background:var(--sun)}.deep{background:var(--deep);color:#fff}
+.two{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:clamp(20px,3vw,44px);align-items:start}
+.even{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+@media(max-width:820px){.two,.even{grid-template-columns:minmax(0,1fr)}}
+svg{display:block;width:100%;overflow:visible}
+svg text{font-family:inherit;fill:currentColor;font-size:14px}
+.ctl{display:grid;gap:12px}
+label.r{display:grid;grid-template-columns:1fr auto;gap:0 12px;font-weight:500;font-size:16px}
+label.r output{font-variant-numeric:tabular-nums;font-weight:700}
+label.r input{grid-column:1/-1}
+input[type=range]{width:100%;height:36px;margin:0;accent-color:var(--a,var(--red));cursor:pointer}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+button{font-family:inherit;font-size:15px;font-weight:500;line-height:1.2;min-height:44px;padding:8px 14px;border:1.5px solid currentColor;border-radius:6px;background:none;color:inherit;cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.deep button[aria-pressed=true]{background:#fff;color:#1b2f8c}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}.deep :focus-visible{outline-color:#ffd933}
+label.c{display:flex;gap:10px;align-items:center;min-height:44px;font-size:16px;cursor:pointer}
+label.c input{width:20px;height:20px;accent-color:var(--blue);flex:none}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:18px 0 0}
+.nums b{display:block;font-size:clamp(21px,2.8vw,32px);line-height:1.15;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.nums span{font-size:14px;line-height:1.35;display:block}
+ol{margin:0;padding-left:1.4em}li{margin-bottom:8px;padding-left:4px}li::marker{font-weight:700;color:var(--red)}
+.note{font-size:15px;color:var(--soft)}.sun .note{color:inherit}.deep .note{color:#d5dcff}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,3vw,40px);margin-top:26px}
+#coll text,#exp text{font-size:18px}
+@media(max-width:700px){.trio{grid-template-columns:minmax(0,1fr)}}
+.say{min-height:3.2em;margin-top:12px;font-weight:500}
+.mt{margin-top:clamp(28px,4vw,52px)}
+.eq{overflow-x:auto;white-space:nowrap;font-size:18px;padding:6px 0;font-family:"STIX Two Text","Cambria Math",Georgia,serif}
+ .back{display:inline-flex;align-items:center;min-height:44px;margin:-20px 0 8px;font-weight:700;text-decoration:none}.back:hover{text-decoration:underline}
+.link{display:block;text-decoration:none;border:2px solid currentColor;border-radius:8px;padding:18px 20px;max-width:760px}.link b{display:block;font-size:21px;line-height:1.2;margin-bottom:4px}.link:hover b{text-decoration:underline}
+.map{display:grid;gap:14px;margin-top:22px}.map div{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:4px 18px;align-items:center;font-size:16px;line-height:1.3}.map i{display:block;height:24px;background:var(--line);position:relative}.map i u{position:absolute;top:0;bottom:0;background:var(--blue)}.map .me{font-weight:700}.map .me u{background:var(--red)}.map .ax>span:last-child{display:flex;justify-content:space-between;font-size:14px}
+@media(max-width:700px){.map div{grid-template-columns:minmax(0,1fr)}.map .ax>span:first-child{display:none}}
+details{border-top:1px solid var(--sunline);padding:6px 0}summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+summary::before{content:"+";width:1.3em;font-size:22px}details[open] summary::before{content:"–"}
+</style>
+</head>
+<body>
+
+<header class="band sun"><div class="in">
+<a class="back" href="../index.html">← All papers</a>
+<h1>Making matter from light</h1>
+<p>Collide two particles of light, called photons, with enough energy and they can vanish, leaving an electron and its antimatter twin, a positron. We are trying to do it in the laboratory, using lasers. Change the two photons below and see when it can happen.</p>
+<div class="two" style="margin-top:22px">
+<div>
+<svg id="coll" viewBox="0 0 480 220" role="img" aria-label="A gamma ray and an X-ray meet head-on. With enough energy, an electron and a positron fly out."></svg>
+<svg id="bar" height="86" role="img" aria-label="Collision energy compared with the 1.022 MeV needed" style="margin-top:10px"></svg>
+</div>
+<div>
+<div class="ctl" style="--a:var(--blue)">
+<label class="r" for="e1">Gamma ray<output id="oe1"></output><input id="e1" type="range" min="1" max="3" step="0.005" value="2.4"></label>
+<label class="r" for="e2">X-ray<output id="oe2"></output><input id="e2" type="range" min="-0.3" max="0.7" step="0.005" value="0.145"></label>
+</div>
+<p class="say" id="cs" aria-live="polite" style="font-size:20px;line-height:1.35;min-height:4.2em"></p>
+<p class="note" style="margin:0">Shown for a head-on collision. Having enough energy makes a pair possible, not certain: most photons pass straight through each other.</p>
+</div>
+</div>
+</div></header>
+
+<section class="band"><div class="in">
+<h2>Energy becomes mass</h2>
+<div class="two even">
+<div><p>Einstein’s E = mc² says that mass is a form of energy. An electron and a positron together have a mass worth 1.022 MeV, so two photons must bring at least that much to the collision. Anything left over becomes motion.</p>
+<p>What counts is the two photon energies multiplied together. A very energetic gamma ray can therefore make a pair with a much gentler X-ray, but most of the gamma ray’s energy goes into carrying the pair forwards. That is why hundreds of MeV are needed to make 1.022 MeV of matter.</p></div>
+<div><p>Gregory Breit and John Wheeler worked this out in 1934, and thought that seeing it in a laboratory was “hopeless”. Photons rarely collide, so you need an enormous number of them packed into a tiny space at the same moment.</p>
+<p>The process has since been seen indirectly, using the intense electromagnetic fields around fast-moving heavy ions. Doing it by colliding two beams of real light is the challenge we have taken on.</p></div>
+</div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="in">
+<h2>A photon collider in a laser lab</h2>
+<div class="two">
+<div><svg id="exp" viewBox="0 0 540 270" role="img" aria-label="Layout of the photon collider: a laser-driven electron beam makes gamma rays, which cross a cloud of X-rays made by a second laser. Magnets steer any positrons to detectors."></svg></div>
+<div>
+<p>We built our photon collider at the Gemini laser in Oxfordshire. Both of its beams of light come from plasma, gas or metal heated by a laser until its atoms come apart.</p>
+<ol>
+<li>A laser pulse ploughs through gas and drags electrons up to hundreds of MeV in under 2 cm.</li>
+<li>The electrons hit a sheet of bismuth and give off gamma rays. A magnet sweeps the electrons away.</li>
+<li>A second pulse heats a germanium foil, which glows in X-rays of about 1.4 keV.</li>
+<li>The gamma rays skim past the foil, through the X-rays. Now and then two photons should collide and become a pair.</li>
+<li>Magnets steer the positrons to detectors that can count them one at a time.</li>
+</ol>
+</div>
+</div>
+<p style="margin-top:18px">The two flashes come from the same laser system, so they arrive in step to within about a hundredth of a trillionth of a second. The gamma rays pass just 1 mm from the glowing foil, and are shaped so that they should miss it.</p>
+</div></section>
+
+<section class="band deep"><div class="in">
+<h2>The hard part is spotting one positron</h2>
+<div class="two">
+<div><svg id="shots" height="330" role="img" aria-label="Average number of positrons counted per shot, with and without the X-rays, and how uncertain each average is"></svg></div>
+<div>
+<p>Gamma rays make far more positrons by hitting ordinary matter than by hitting light. A few of these strays always reach the detector. So we take shots with the X-rays switched off, take more with them on, and look for a tiny difference.</p>
+<p>The more shots we take, the sharper each average becomes. How many until the two pull apart?</p>
+<div class="ctl" style="--a:#ffd933">
+<div class="btns" id="sb"><button data-v="0">First campaign</button><button data-v="1">Best beams</button><button data-v="2">Best beams, better shielding</button></div>
+<label class="r" for="sn">Shots of each kind<output id="osn"></output><input id="sn" type="range" min="1" max="10" step="0.05" value="2.7"></label>
+</div>
+<p class="say" id="ss" aria-live="polite" style="min-height:6.2em"></p>
+</div>
+</div>
+<p class="note" style="margin-top:14px">Calculated from the predicted signal and background in the paper, for one of the two detectors. “Seen” means the averages are separated by two standard errors on each side. Time assumes a shot every 20 seconds, the laser’s fastest rate.</p>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>What the first campaign showed</h2>
+<div class="trio">
+<div><h3>Both flashes of light worked</h3><p>Each shot made about 70 million gamma rays above 100 MeV. The X-ray flash packed over a trillion photons into every cubic millimetre.</p></div>
+<div><h3>We could count positrons</h3><p>To practise, we slid a strip of plastic tape, 25 thousandths of a millimetre thick, partway into the gamma rays. The detectors picked up the few positrons it made, and the larger one agreed with our predictions.</p></div>
+<div><h3>The beams were not yet strong enough</h3><p>The electron beam and the X-rays both fell short of what we had hoped for. At that level we would have needed over a billion shots to see matter made from light.</p></div>
+</div>
+<p style="margin-top:20px">But Gemini had made much better electron beams before, with energies above 1.5 GeV. With those, the same set-up should need about 5,000 shots, or around a day of running. Better shielding could cut that to about 500.</p>
+<h3 style="margin-top:22px">Where we are now</h3>
+<p>In 2026 we ran the experiment twice more, at Gemini and at the ZEUS laser in Michigan. We are analysing the results now.</p>
+</div></section>
+
+<section class="band sun"><div class="in">
+<h2>Nature already does this</h2>
+<div class="trio">
+<div><h3>Inside giant stars</h3><p>In the most massive stars, light in the core turns into pairs of particles. That removes some of the pressure holding the star up, so it collapses and can blow itself apart.</p></div>
+<div><h3>Around black holes</h3><p>Matter falling towards the huge black holes at the centres of some galaxies glows so fiercely that its light makes pairs, which changes the X-rays and gamma rays we see.</p></div>
+<div><h3>Across the universe</h3><p>The highest-energy gamma rays can’t cross deep space unharmed. They collide with faint background starlight and turn into matter on the way, so the universe is foggy to them.</p></div>
+</div>
+<p style="margin-top:18px">All of this relies on Breit and Wheeler’s prediction. When we published this work in 2021, nobody had yet tested it in the laboratory with two beams of real photons. That is why it is worth checking.</p>
+<a class="link mt" href="../axion-breit-wheeler/index.html"><b>Could colliding light reveal a new particle?</b>If an axion exists, it could change how often light turns into matter. We worked out what that would look like.</a>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>Read the paper</h2>
+<p>B. Kettle and colleagues, “A laser–plasma platform for photon–photon physics: the two photon Breit–Wheeler process”, <em>New Journal of Physics</em> <strong>23</strong>, 115006 (2021). <a href="https://doi.org/10.1088/1367-2630/ac3048">doi.org/10.1088/1367-2630/ac3048</a>. Also at <a href="https://arxiv.org/abs/2106.15170">arXiv:2106.15170</a>.</p>
+<p class="note">The work was supported by the European Research Council, STFC, EPSRC and the US National Science Foundation, and carried out at the Central Laser Facility.</p>
+<details><summary>How the shot numbers are calculated</summary>
+<p>If a detector counts on average B stray positrons per shot, and S more when both beams are on, the uncertainty on each average after N shots is about √(B/N). The paper asks for the two averages to be separated by two standard errors on each side, which gives N ≈ 16B/S².</p>
+<p>First campaign: S = 0.00009 and B = 0.95 per shot. Best beams: S = 0.22 and B = 16.6. Better shielding cuts B by ten. These are Table 2 and Figure 13 of the paper, for the Timepix3 detector.</p>
+</details>
+<details><summary>The collision energy</summary>
+<p>For two photons of energy E₁ and E₂ meeting at angle θ, the collision energy is √s = √(2E₁E₂(1 − cos θ)). Head-on, that is 2√(E₁E₂). It must be at least 2m<sub>e</sub>c² = 1.022 MeV. In the experiment the X-rays cross at many angles, so most collisions need a more energetic gamma ray than the head-on case shown at the top.</p>
+</details>
+<p class="note" style="margin-top:28px">This is an independent educational model, not the authors’ code or data. The page was developed with the help of Claude, an AI model made by Anthropic.</p>
+</div></section>
+
+<script>
+{
+const $=i=>document.getElementById(i),ME=0.51099895e-3,AL=1/137.035999,BARN=0.3893794e-3,PI=Math.PI;
+// energies in GeV, cross-sections in barns
+function xs(w,M,gg,ge){
+  const s=w*w,b=Math.sqrt(Math.max(0,1-4*ME*ME/s)),L=Math.atanh(b),G=Math.abs(gg)**2*w**3/64/PI+ge*ge*w*b/8/PI,x=s-M*M,D=x*x+s*G*G;
+  return{q:PI*AL*AL/ME/ME/2*(1-b*b)*(2*b**3-4*b+(3-b**4)*2*L)*BARN,a:(gg*ge)**2/64/PI*s*s*b/D*BARN,i:AL*gg*ge*ME*x/D*L*BARN,G,b,L,s,x};
+}
+const width=(M,gg,ge)=>xs(M,M,gg,ge).G;
+const sig=(x,n=2)=>{if(!x)return'0';const d=Math.max(0,n-1-Math.floor(Math.log10(Math.abs(x))));return Number(x.toPrecision(n)).toLocaleString('en-GB',{maximumFractionDigits:d})};
+const en=(g,n=2)=>{const v=g*1e9,u=[[1e12,'TeV'],[1e9,'GeV'],[1e6,'MeV'],[1e3,'keV'],[1,'eV'],[1e-3,'meV'],[1e-6,'µeV']];const k=u.find(k=>v>=k[0]*.9995)||[1e-9,'neV'];return sig(v/k[0],n)+' '+k[1]};
+const sup=n=>String(n).replace(/./g,c=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[c]||'⁻');
+const sci=x=>{if(x>=.95&&x<100)return sig(x,2);let e=Math.floor(Math.log10(x)+1e-9),m=x/10**e;if(m>9.95){m=1;e++}return(m.toFixed(1)==='1.0'?'':m.toFixed(1)+' × ')+'10'+sup(e)};
+const times=r=>'×'+(r>=100?sig(r,2):r.toFixed(r<10?2:1));
+const T=(x,y,t,a='start',e='')=>`<text x="${x}" y="${y}" text-anchor="${a}" ${e}>${t}</text>`;
+const P=(d,c,w=2,e='')=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linejoin="round" ${e}/>`;
+const poly=a=>a.length?'M'+a.map(p=>p[0].toFixed(2)+' '+p[1].toFixed(2)).join('L'):'';
+// dense near the resonance, even elsewhere
+function grid(lo,hi,M,G,n){
+  const o=[];for(let i=0;i<=n;i++)o.push(lo+(hi-lo)*i/n);
+  for(let y=-14;y<=14;y+=.04){const w=M+G*Math.sinh(y);if(w>lo&&w<hi)o.push(w)}
+  return o.sort((a,b)=>a-b);
+}
+
+/* collision */
+function wave(x0,y0,x1,y1,n,amp){const L=Math.hypot(x1-x0,y1-y0),c=(x1-x0)/L,s=(y1-y0)/L,a=[];for(let i=0;i<=n*16;i++){const u=i/(n*16)*L,v=amp*Math.sin(i/16*2*PI);a.push([x0+u*c-v*s,y0+u*s+v*c])}return poly(a)}
+function arrow(x0,y0,x1,y1,c,w=3,h=11){const L=Math.hypot(x1-x0,y1-y0);if(L<1)return'';const u=(x1-x0)/L,v=(y1-y0)/L;h=Math.min(h,L*.6);const bx=x1-u*h,by=y1-v*h;return P(`M${x0} ${y0}L${bx} ${by}`,c,w)+`<path d="M${x1} ${y1}L${bx-v*h*.5} ${by+u*h*.5}L${bx+v*h*.5} ${by-u*h*.5}Z" fill="${c}"/>`}
+function coll(){
+  const g=10**(+$('e1').value),x=10**(+$('e2').value),w=2*Math.sqrt(g*x*1e-3),th=2*ME*1e3,ok=w>=th;
+  $('oe1').textContent=sig(g,g<100?2:3)+' MeV';$('oe2').textContent=x.toFixed(1)+' keV';
+  const a=.1+.4*Math.sqrt(Math.max(0,1-th*th/w/w)),L=150,cx=250,cy=110,e=[cx+L*Math.cos(a),cy-L*Math.sin(a)],p=[cx+L*Math.cos(a),cy+L*Math.sin(a)];
+  let o=P(wave(4,cy,206,cy,Math.round(8+(+$('e1').value)*5),14),'var(--blue)',3)+arrow(206,cy,232,cy,'var(--blue)',3,13)
+   +P(wave(476,cy,306,cy,Math.round(4+(+$('e2').value)*3),14),'var(--blue)',3,ok?'opacity=".35"':'')+arrow(296,cy,270,cy,'var(--blue)',3,13)
+   +T(4,cy-28,'gamma ray')+(ok?'':T(476,cy-28,'X-ray','end'));
+  if(ok)o+=`<circle cx="${cx}" cy="${cy}" r="17" fill="var(--bg)" opacity=".9"/>`+arrow(cx,cy,...e,'var(--red)',5,17)+arrow(cx,cy,...p,'var(--red)',5,17)+T(e[0]-10,e[1]-14,'electron','end','style="fill:var(--red);font-weight:700"')+T(p[0]-10,p[1]+28,'positron','end','style="fill:var(--red);font-weight:700"')+T(476,cy+36,'X-ray','end');
+  o+=`<circle cx="${cx}" cy="${cy}" r="9" fill="${ok?'var(--red)':'none'}" stroke="currentColor" stroke-width="2"/>`;
+  $('coll').innerHTML=o;
+  $('cs').textContent=ok?`Enough energy: a pair can be made. ${w<1.03?'Almost nothing is':sig(w-th,2)+' MeV is'} left over as motion.`:`Not enough energy: ${sig(th-w,2)} MeV short. The photons pass straight through each other.`;
+  const W=$('bar').clientWidth,X=v=>v/4.5*W;
+  $('bar').innerHTML=T(0,14,'Collision energy: '+w.toFixed(2)+' MeV','start','style="font-weight:700"')+`<rect y="26" width="${W}" height="22" fill="var(--sunline)" opacity=".35"/><rect y="26" width="${Math.min(W,X(w))}" height="22" fill="${ok?'var(--red)':'var(--blue)'}"/>`+P(`M${X(th)} 20V58`,'currentColor',3)+T(X(th),76,'1.022 MeV: the mass of a pair',X(th)<130?'start':'middle');
+}
+$('e1').oninput=$('e2').oninput=coll;
+
+/* experiment layout */
+{
+const n=(x,y,k)=>`<circle cx="${x}" cy="${y}" r="14" fill="var(--ink)"/>`+T(x,y+6,k,'middle','style="fill:var(--bg);font-weight:700;font-size:17px"');
+const y=150,rays=[...Array(14)].map((_,i)=>{const a=i/14*2*PI;return P(`M${322+16*Math.cos(a)} ${108+16*Math.sin(a)}L${322+74*Math.cos(a)} ${108+74*Math.sin(a)}`,'var(--sunline)',2,'stroke-dasharray="5 5"')}).join('');
+$('exp').innerHTML=`<circle cx="322" cy="108" r="78" fill="var(--sun)"/>`+rays
++`<path d="M0 ${y-24}L58 ${y-4}V${y+4}L0 ${y+24}Z" fill="var(--red)" opacity=".85"/><rect x="58" y="${y-17}" width="62" height="34" rx="4" fill="none" stroke="currentColor" stroke-width="2.5"/>`
++P(`M66 ${y}H160`,'currentColor',4,'stroke-dasharray="2 5"')+`<rect x="160" y="${y-24}" width="9" height="48" fill="currentColor"/>`
++P(`M172 ${y+2}C205 ${y+4} 222 ${y+30} 232 ${y+74}`,'currentColor',3,'stroke-dasharray="2 5"')
++P(wave(172,y,505,y,30,7),'var(--blue)',2.6)+arrow(505,y,532,y,'var(--blue)',2.6,13)
++`<path d="M296 0L316 98H328L348 0Z" fill="var(--red)" opacity=".85"/><rect x="298" y="102" width="48" height="8" fill="currentColor"/>`
++`<circle cx="322" cy="${y}" r="8" fill="var(--red)" stroke="var(--bg)" stroke-width="2"/>`
++P(`M330 ${y-2}C400 ${y-6} 430 ${y-20} 474 ${y-74}`,'var(--red)',3.5)+arrow(462,y-60,478,y-79,'var(--red)',3.5,13)
++`<rect x="462" y="44" width="56" height="16" transform="rotate(40 490 52)" fill="currentColor"/>`
++n(89,y-36,1)+n(164,y-44,2)+n(270,62,3)+n(322,y+30,4)+n(440,60,5)
++T(0,y+48,'laser')+T(200,y+94,'electrons out','start')+T(536,y+28,'gamma rays','end')+T(362,20,'second laser')+T(400,212,'X-ray cloud','middle');
+}
+
+/* shots needed: signal and background counts per shot, from Table 2 and Figure 13 */
+const SC=[[9e-5,.95],[.219,16.6],[.219,1.66]];let sc=1;
+function shots(){
+  const [S,B]=SC[sc],N=10**(+$('sn').value),s0=Math.sqrt(B/N),s1=Math.sqrt((B+S)/N),need=16*B/S/S,W=$('shots').clientWidth,H=330,b=64,t=52;
+  const lo=B-2.5*S,hi=B+3.5*S,X=v=>(v-lo)/(hi-lo)*W,top=.92*(H-t-b);
+  const bell=(m,s)=>{const o=[];for(let i=0;i<=400;i++){const v=lo+(hi-lo)*i/400;o.push([X(v),H-b-top*Math.exp(-((v-m)**2)/2/s/s)])}
+    for(let k=-4;k<=4;k+=.1){const v=m+k*s;if(v>lo&&v<hi)o.push([X(v),H-b-top*Math.exp(-k*k/2)])}return poly(o.sort((p,q)=>p[0]-q[0]))};
+  let o=[[B,s0,'#c5cfff'],[B+S,s1,'#ffd933']].map(([m,s,c])=>`<path d="${bell(m,s)}L${W} ${H-b}L0 ${H-b}Z" fill="${c}" opacity=".35"/>`+P(bell(m,s),c,3)).join('');
+  o+=P(`M0 ${H-b}H${W}`,'#fff',1.5)+T(X(B)-6,34,'X-rays off','end','style="fill:#c5cfff;font-weight:700"')+T(X(B+S)+6,34,'X-rays on','start','style="fill:#ffd933;font-weight:700"')+P(`M${X(B)} 42V${H-b}`,'#c5cfff',1.5,'stroke-dasharray="3 4"')+P(`M${X(B+S)} 42V${H-b}`,'#ffd933',1.5,'stroke-dasharray="3 4"');
+  const f=v=>v.toFixed(sc?2:5);
+  o+=T(X(B),H-b+20,f(B),W<420?'end':'middle')+T(X(B+S),H-b+20,f(B+S),W<420?'start':'middle')+T(W/2,H-b+46,'Average positrons counted per shot','middle');
+  $('shots').innerHTML=o;
+  const big=n=>n>=1e9?sig(n/1e9,2)+' billion':n>=1e6?sig(n/1e6,2)+' million':sig(n,2),h=N*20/3600,tm=h<1?Math.max(1,Math.round(h*60))+' minutes':h<48?sig(h,2)+' hours':h<24*700?sig(h/24,2)+' days':sig(h/8766,2)+' years';
+  $('osn').textContent=big(N);
+  $('ss').textContent=(N>=need*.9?'Seen. The two averages have pulled apart. ':N>need/5?'Nearly. The two averages are starting to separate. ':'Too blurry to tell apart. ')+`Taking ${big(N)} shots with the X-rays on would need ${tm} of non-stop running.`;
+  for(const e of $('sb').children)e.setAttribute('aria-pressed',+e.dataset.v===sc);
+}
+$('sn').oninput=shots;$('sb').onclick=e=>{if(e.target.dataset.v){sc=+e.target.dataset.v;shots()}};
+
+coll();shots();
+let lastW=innerWidth;addEventListener('resize',()=>{if(innerWidth!==lastW){lastW=innerWidth;coll();shots();}});
+}
+</script>
+</body>
+</html>
