@@ -66,19 +66,20 @@ summary::before{content:"+";width:1.3em;font-size:22px}details[open] summary::be
 <header class="band sun"><div class="in">
 <a class="back" href="../index.html">← All papers</a>
 <h1>Making matter from light</h1>
-<p>Collide two particles of light, called photons, with enough energy and they can vanish, leaving an electron and its antimatter twin, a positron. We are trying to do it in the laboratory, using lasers. Change the two photons below and see when it can happen.</p>
+<p>Collide two particles of light, called photons, with enough energy and they can vanish, leaving an electron and its antimatter twin, a positron. We are trying to do it in the laboratory, using lasers. Change the two photons and the angle they meet at, and see when it can happen.</p>
 <div class="two" style="margin-top:22px">
 <div>
-<svg id="coll" viewBox="0 0 480 220" role="img" aria-label="A gamma ray and an X-ray meet head-on. With enough energy, an electron and a positron fly out."></svg>
+<svg id="coll" viewBox="0 0 480 240" role="img" aria-label="A gamma ray and an X-ray meet at a chosen angle. With enough energy, an electron and a positron fly out."></svg>
 <svg id="bar" height="86" role="img" aria-label="Collision energy compared with the 1.022 MeV needed" style="margin-top:10px"></svg>
 </div>
 <div>
 <div class="ctl" style="--a:var(--blue)">
 <label class="r" for="e1">Gamma ray<output id="oe1"></output><input id="e1" type="range" min="1" max="3" step="0.005" value="2.4"></label>
 <label class="r" for="e2">X-ray<output id="oe2"></output><input id="e2" type="range" min="-0.3" max="0.7" step="0.005" value="0.145"></label>
+<label class="r" for="an">Collision angle<output id="oan"></output><input id="an" type="range" min="20" max="180" step="1" value="135"></label>
 </div>
 <p class="say" id="cs" aria-live="polite" style="font-size:20px;line-height:1.35;min-height:4.2em"></p>
-<p class="note" style="margin:0">Shown for a head-on collision. Having enough energy makes a pair possible, not certain: most photons pass straight through each other.</p>
+<p class="note" style="margin:0">A head-on collision (180°) makes the most of the photons’ energy. The closer they are to travelling the same way, the less there is to make matter. Having enough energy makes a pair possible, not certain: most photons pass straight through each other.</p>
 </div>
 </div>
 </div></header>
@@ -87,7 +88,7 @@ summary::before{content:"+";width:1.3em;font-size:22px}details[open] summary::be
 <h2>Energy becomes mass</h2>
 <div class="two even">
 <div><p>Einstein’s E = mc² says that mass is a form of energy. An electron and a positron together have a mass worth 1.022 MeV, so two photons must bring at least that much to the collision. Anything left over becomes motion.</p>
-<p>What counts is the two photon energies multiplied together. A very energetic gamma ray can therefore make a pair with a much gentler X-ray, but most of the gamma ray’s energy goes into carrying the pair forwards. That is why hundreds of MeV are needed to make 1.022 MeV of matter.</p></div>
+<p>What counts is the two photon energies multiplied together, and the angle at which they meet. A very energetic gamma ray can therefore make a pair with a much gentler X-ray, but most of the gamma ray’s energy goes into carrying the pair forwards. That is why hundreds of MeV are needed to make 1.022 MeV of matter.</p></div>
 <div><p>Gregory Breit and John Wheeler worked this out in 1934, and thought that seeing it in a laboratory was “hopeless”. Photons rarely collide, so you need an enormous number of them packed into a tiny space at the same moment.</p>
 <p>The process has since been seen indirectly, using the intense electromagnetic fields around fast-moving heavy ions. Doing it by colliding two beams of real light is the challenge we have taken on.</p></div>
 </div>
@@ -113,13 +114,15 @@ summary::before{content:"+";width:1.3em;font-size:22px}details[open] summary::be
 
 <section class="band deep"><div class="in">
 <h2>The hard part is spotting one positron</h2>
-<div class="two">
+<p>Gamma rays make far more positrons by hitting ordinary matter than by hitting light. Some of these strays always reach the detector. So we take shots with the X-rays switched off, take more with them on, and look for a tiny difference.</p>
+<p>The more shots we take, the sharper each average becomes. How many until the two pull apart?</p>
+<div class="two" style="margin-top:22px">
 <div><svg id="shots" height="330" role="img" aria-label="Average number of positrons counted per shot, with and without the X-rays, and how uncertain each average is"></svg></div>
 <div>
-<p>Gamma rays make far more positrons by hitting ordinary matter than by hitting light. A few of these strays always reach the detector. So we take shots with the X-rays switched off, take more with them on, and look for a tiny difference.</p>
-<p>The more shots we take, the sharper each average becomes. How many until the two pull apart?</p>
 <div class="ctl" style="--a:#ffd933">
 <div class="btns" id="sb"><button data-v="0">First campaign</button><button data-v="1">Best beams</button><button data-v="2">Best beams, better shielding</button></div>
+<p id="sd" aria-live="polite" style="margin:0;min-height:7.8em"></p>
+<div class="nums" style="margin:0 0 8px"><div><b id="k1"></b><span>shots give us one positron from light</span></div><div><b id="k2"></b><span>stray positrons in every shot</span></div><div><b id="k3"></b><span>shots needed for a first sighting</span></div></div>
 <label class="r" for="sn">Shots of each kind<output id="osn"></output><input id="sn" type="range" min="1" max="10" step="0.05" value="2.7"></label>
 </div>
 <p class="say" id="ss" aria-live="polite" style="min-height:6.2em"></p>
@@ -160,7 +163,7 @@ summary::before{content:"+";width:1.3em;font-size:22px}details[open] summary::be
 <p>First campaign: S = 0.00009 and B = 0.95 per shot. Best beams: S = 0.22 and B = 16.6. Better shielding cuts B by ten. These are Table 2 and Figure 13 of the paper, for the Timepix3 detector.</p>
 </details>
 <details><summary>The collision energy</summary>
-<p>For two photons of energy E₁ and E₂ meeting at angle θ, the collision energy is √s = √(2E₁E₂(1 − cos θ)). Head-on, that is 2√(E₁E₂). It must be at least 2m<sub>e</sub>c² = 1.022 MeV. In the experiment the X-rays cross at many angles, so most collisions need a more energetic gamma ray than the head-on case shown at the top.</p>
+<p>For two photons of energy E₁ and E₂ meeting at angle θ, the collision energy is √s = √(2E₁E₂(1 − cos θ)). Head-on, that is 2√(E₁E₂). It must be at least 2m<sub>e</sub>c² = 1.022 MeV. In the experiment, the X-rays spread out from a small spot on the foil. As a gamma ray flies past, it meets them nearly head-on at first, then side-on, then from behind. So it samples a whole range of collision angles, with the highest collision energies on the way in.</p>
 </details>
 <p class="note" style="margin-top:28px">This is an independent educational model, not the authors’ code or data. The page was developed with the help of Claude, an AI model made by Anthropic.</p>
 </div></section>
@@ -193,20 +196,27 @@ function grid(lo,hi,M,G,n){
 function wave(x0,y0,x1,y1,n,amp){const L=Math.hypot(x1-x0,y1-y0),c=(x1-x0)/L,s=(y1-y0)/L,a=[];for(let i=0;i<=n*16;i++){const u=i/(n*16)*L,v=amp*Math.sin(i/16*2*PI);a.push([x0+u*c-v*s,y0+u*s+v*c])}return poly(a)}
 function arrow(x0,y0,x1,y1,c,w=3,h=11){const L=Math.hypot(x1-x0,y1-y0);if(L<1)return'';const u=(x1-x0)/L,v=(y1-y0)/L;h=Math.min(h,L*.6);const bx=x1-u*h,by=y1-v*h;return P(`M${x0} ${y0}L${bx} ${by}`,c,w)+`<path d="M${x1} ${y1}L${bx-v*h*.5} ${by+u*h*.5}L${bx+v*h*.5} ${by-u*h*.5}Z" fill="${c}"/>`}
 function coll(){
-  const g=10**(+$('e1').value),x=10**(+$('e2').value),w=2*Math.sqrt(g*x*1e-3),th=2*ME*1e3,ok=w>=th;
-  $('oe1').textContent=sig(g,g<100?2:3)+' MeV';$('oe2').textContent=x.toFixed(1)+' keV';
-  const a=.1+.4*Math.sqrt(Math.max(0,1-th*th/w/w)),L=150,cx=250,cy=110,e=[cx+L*Math.cos(a),cy-L*Math.sin(a)],p=[cx+L*Math.cos(a),cy+L*Math.sin(a)];
-  let o=P(wave(4,cy,206,cy,Math.round(8+(+$('e1').value)*5),14),'var(--blue)',3)+arrow(206,cy,232,cy,'var(--blue)',3,13)
-   +P(wave(476,cy,306,cy,Math.round(4+(+$('e2').value)*3),14),'var(--blue)',3,ok?'opacity=".35"':'')+arrow(296,cy,270,cy,'var(--blue)',3,13)
-   +T(4,cy-28,'gamma ray')+(ok?'':T(476,cy-28,'X-ray','end'));
-  if(ok)o+=`<circle cx="${cx}" cy="${cy}" r="17" fill="var(--bg)" opacity=".9"/>`+arrow(cx,cy,...e,'var(--red)',5,17)+arrow(cx,cy,...p,'var(--red)',5,17)+T(e[0]-10,e[1]-14,'electron','end','style="fill:var(--red);font-weight:700"')+T(p[0]-10,p[1]+28,'positron','end','style="fill:var(--red);font-weight:700"')+T(476,cy+36,'X-ray','end');
-  o+=`<circle cx="${cx}" cy="${cy}" r="9" fill="${ok?'var(--red)':'none'}" stroke="currentColor" stroke-width="2"/>`;
+  const g=10**(+$('e1').value),x=10**(+$('e2').value),q=+$('an').value,t=q*PI/180,hd=2*Math.sqrt(g*x*1e-3),w=hd*Math.sin(t/2),th=2*ME*1e3,ok=w>=th;
+  $('oe1').textContent=sig(g,g<100?2:3)+' MeV';$('oe2').textContent=x.toFixed(1)+' keV';$('oan').textContent=q+'°'+(q===180?', head-on':q===90?', side-on':'');
+  // gamma ray travels right; the X-ray arrives along an arm at angle q from the gamma ray's arm, measured over the top
+  const cx=250,cy=168,ux=-Math.cos(t),uy=-Math.sin(t),R=Math.min(226,(cy-34)/Math.max(Math.sin(t),.01)),at=d=>[cx+d*ux,cy+d*uy];
+  const a=.08+.26*Math.sqrt(Math.max(0,1-th*th/w/w)),L=122,e=[cx+L*Math.cos(a),cy-L*Math.sin(a)],p=[cx+L*Math.cos(a),cy+L*Math.sin(a)];
+  const nx=Math.max(2,Math.round((4+(+$('e2').value)*3)*(R-46)/180));
+  let o=P(wave(4,cy,206,cy,Math.round(8+(+$('e1').value)*5),12),'var(--blue)',3)+arrow(206,cy,232,cy,'var(--blue)',3,13)
+   +P(wave(...at(R),...at(46),nx,12),'var(--blue)',3,ok?'opacity=".45"':'')+arrow(...at(46),...at(19),'var(--blue)',3,13);
+  const r=q<45?96:58,m=t/2,ex=cx+r*ux,ey=cy+r*uy;
+  o+=P(`M${cx-r} ${cy}A${r} ${r} 0 0 1 ${ex} ${ey}`,'currentColor',2.5,'stroke-dasharray="3 4"');
+  const lr=r+(q<45?34:24);o+=T(cx-lr*Math.cos(m),cy-lr*Math.sin(m)+6,q+'°','middle','style="font-weight:700"');
+  const X=at(R),halo='stroke="var(--sun)" stroke-width="5" paint-order="stroke" style="fill:var(--red);font-weight:700"';o+=T(4,cy+38,'gamma ray')+(q>140?T(476,Math.min(X[1]-22,cy-66),'X-ray','end'):q>100?T(Math.min(X[0]+18,476),X[1]+4,'X-ray',X[0]>415?'end':'start'):T(X[0]+(q<60?0:18),X[1]-(q<60?16:-4),'X-ray',q<60?'middle':'start'));
+  if(ok)o+=arrow(cx,cy,...e,'var(--red)',5,17)+arrow(cx,cy,...p,'var(--red)',5,17)+T(e[0]+8,e[1]-2,'electron','start',halo)+T(p[0]+8,p[1]+14,'positron','start',halo);
+  o+=`<circle cx="${cx}" cy="${cy}" r="9" fill="${ok?'var(--red)':'var(--sun)'}" stroke="currentColor" stroke-width="2"/>`;
   $('coll').innerHTML=o;
-  $('cs').textContent=ok?`Enough energy: a pair can be made. ${w<1.03?'Almost nothing is':sig(w-th,2)+' MeV is'} left over as motion.`:`Not enough energy: ${sig(th-w,2)} MeV short. The photons pass straight through each other.`;
-  const W=$('bar').clientWidth,X=v=>v/4.5*W;
-  $('bar').innerHTML=T(0,14,'Collision energy: '+w.toFixed(2)+' MeV','start','style="font-weight:700"')+`<rect y="26" width="${W}" height="22" fill="var(--sunline)" opacity=".35"/><rect y="26" width="${Math.min(W,X(w))}" height="22" fill="${ok?'var(--red)':'var(--blue)'}"/>`+P(`M${X(th)} 20V58`,'currentColor',3)+T(X(th),76,'1.022 MeV: the mass of a pair',X(th)<130?'start':'middle');
+  const need=hd>=th?Math.ceil(2*Math.asin(th/hd)*180/PI):0;
+  $('cs').textContent=ok?`Enough energy: a pair can be made. ${w-th<.01?'Almost nothing is':sig(w-th,2)+' MeV is'} left over as motion.`:need?`Not enough energy at this angle. These two photons need to meet at ${need}° or more.`:`Not enough energy at any angle. Even head-on, these photons are ${sig(th-hd,2)} MeV short.`;
+  const W=$('bar').clientWidth,B=v=>v/4.5*W;
+  $('bar').innerHTML=T(0,14,'Collision energy: '+w.toFixed(2)+' MeV','start','style="font-weight:700"')+`<rect y="26" width="${W}" height="22" fill="var(--sunline)" opacity=".35"/><rect y="26" width="${Math.min(W,B(w))}" height="22" fill="${ok?'var(--red)':'var(--blue)'}"/>`+P(`M${B(th)} 20V58`,'currentColor',3)+T(B(th),76,'1.022 MeV: the mass of a pair',B(th)<130?'start':'middle');
 }
-$('e1').oninput=$('e2').oninput=coll;
+$('e1').oninput=$('e2').oninput=$('an').oninput=coll;
 
 /* experiment layout */
 {
@@ -226,7 +236,10 @@ $('exp').innerHTML=`<circle cx="322" cy="108" r="78" fill="var(--sun)"/>`+rays
 }
 
 /* shots needed: signal and background counts per shot, from Table 2 and Figure 13 */
-const SC=[[9e-5,.95],[.219,16.6],[.219,1.66]];let sc=1;
+const SC=[[9e-5,.95],[.219,16.6],[.219,1.66]];
+const SD=[['1 in 11,000','about 1','over 1 billion','The beams we measured: about 300 million electrons in each shot, with energies up to about 700 MeV.'],
+['1 in 5','about 17','about 5,000','The best beams Gemini has made: about a billion electrons in each shot, with energies above 1.5 GeV, and 1.5 times more laser energy to make the X-rays. We would catch about 2,400 times more positrons from light, but 17 times more strays too.'],
+['1 in 5','about 1.7','about 500','The same beams as “Best beams”, with extra shielding that stops nine out of ten strays.']];let sc=1;
 function shots(){
   const [S,B]=SC[sc],N=10**(+$('sn').value),s0=Math.sqrt(B/N),s1=Math.sqrt((B+S)/N),need=16*B/S/S,W=$('shots').clientWidth,H=330,b=64,t=52;
   const lo=B-2.5*S,hi=B+3.5*S,X=v=>(v-lo)/(hi-lo)*W,top=.92*(H-t-b);
@@ -240,6 +253,7 @@ function shots(){
   const big=n=>n>=1e9?sig(n/1e9,2)+' billion':n>=1e6?sig(n/1e6,2)+' million':sig(n,2),h=N*20/3600,tm=h<1?Math.max(1,Math.round(h*60))+' minutes':h<48?sig(h,2)+' hours':h<24*700?sig(h/24,2)+' days':sig(h/8766,2)+' years';
   $('osn').textContent=big(N);
   $('ss').textContent=(N>=need*.9?'Seen. The two averages have pulled apart. ':N>need/5?'Nearly. The two averages are starting to separate. ':'Too blurry to tell apart. ')+`Taking ${big(N)} shots with the X-rays on would need ${tm} of non-stop running.`;
+  ['k1','k2','k3','sd'].forEach((k,i)=>$(k).textContent=SD[sc][i]);
   for(const e of $('sb').children)e.setAttribute('aria-pressed',+e.dataset.v===sc);
 }
 $('sn').oninput=shots;$('sb').onclick=e=>{if(e.target.dataset.v){sc=+e.target.dataset.v;shots()}};
